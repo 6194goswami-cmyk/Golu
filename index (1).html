@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Aashu ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:cursive;}
+
+body{overflow:hidden;color:white;}
+
+/* SLIDESHOW */
+.slideshow{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;
+}
+.slideshow img{
+  position:absolute;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 3s ease-in-out;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:24px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-110vh);}
+}
+
+/* OVERLAY */
+.overlay{
+  background:rgba(0,0,0,0.55);
+  height:100vh;text-align:center;padding-top:40px;
+}
+
+/* NAME */
+.name{
+  font-size:60px;color:#ff4d6d;
+  animation:glow 2s infinite;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 10px red;}
+  50%{text-shadow:0 0 30px pink;}
+  100%{text-shadow:0 0 10px red;}
+}
+
+/* COUNTDOWN */
+.countdown{font-size:26px;margin:15px;color:#ffd6e0;}
+
+/* QUESTION */
+.question{font-size:40px;margin:25px;color:#ffb3c6;}
+
+/* BUTTONS */
+button{
+  font-size:28px;padding:14px 38px;margin:15px;
+  border:none;border-radius:40px;cursor:pointer;
+}
+#yes{background:#ff4d6d;color:white;}
+#no{background:gray;color:white;}
+
+/* LOVE SCREEN */
+#loveScreen{
+  display:none;font-size:65px;
+  color:#ffccd5;animation:zoom 2s infinite;
+}
+@keyframes zoom{
+  50%{transform:scale(1.2);}
+}
+
+/* LETTER */
+#letter{
+  display:none;
+  font-size:26px;
+  width:80%;
+  margin:20px auto;
+  color:#fff0f5;
+}
+
+/* EMOJI RAIN */
+.fall{
+  position:absolute;top:-40px;font-size:30px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;top:-10px;
+  font-size:22px;
+  animation:fall 4s linear infinite;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDESHOW -->
+<div class="slideshow">
+  <img src="photo1.jpg" class="slide">
+  <img src="photo2.jpg" class="slide">
+  <img src="photo3.jpg" class="slide">
+  <img src="photo4.jpg" class="slide">
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="tumhiho.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+
+<h1 class="name">Aashu 💖</h1>
+<div class="countdown" id="countdown"></div>
+
+<div id="main">
+  <div class="question">Will you be my Valentine? 💍</div>
+  <button id="yes" onclick="yesClick()">YES ❤️</button>
+  <button id="no">NO 😜</button>
+</div>
+
+<div id="loveScreen">I LOVE YOU 💕😘</div>
+<div id="letter"></div>
+
+</div>
+
+<script>
+/* SLIDESHOW */
+let slides=document.querySelectorAll(".slide");
+let i=0;slides[i].style.opacity=1;
+setInterval(()=>{
+  slides[i].style.opacity=0;
+  i=(i+1)%slides.length;
+  slides[i].style.opacity=1;
+},7000);
+
+/* COUNTDOWN */
+const val=new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+ let n=new Date().getTime(),d=val-n;
+ let dd=Math.floor(d/(1000*60*60*24));
+ let h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+ let m=Math.floor((d%(1000*60*60))/(1000*60));
+ let s=Math.floor((d%(1000*60))/1000);
+ document.getElementById("countdown").innerHTML=
+ `Valentine Countdown 💘 ${dd}d ${h}h ${m}m ${s}s`;
+},1000);
+
+/* YES CLICK */
+function yesClick(){
+ document.getElementById("main").style.display="none";
+ document.getElementById("loveScreen").style.display="block";
+ document.getElementById("letter").style.display="block";
+ rain();hearts();confetti();typeLetter();
+}
+
+/* TYPE LETTER */
+const text=`मेरी प्यारी Aashu ❤️
+तुम मेरी ज़िंदगी की सबसे खूबसूरत वजह हो।
+तुम ही मेरी मुस्कान हो,
+तुम ही मेरा सुकून हो।
+आज और हमेशा… I LOVE YOU 💕`;
+let x=0;
+function typeLetter(){
+ let l=document.getElementById("letter");
+ if(x<text.length){
+   l.innerHTML+=text.charAt(x);
+   x++;setTimeout(typeLetter,80);
+ }
+}
+
+/* EMOJI RAIN */
+function rain(){
+ const e=["🌸","🧸","💋","❤️"];
+ setInterval(()=>{
+  let s=document.createElement("span");
+  s.className="fall";
+  s.innerHTML=e[Math.floor(Math.random()*e.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+ },200);
+}
+
+/* HEARTS */
+function hearts(){
+ setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ },400);
+}
+
+/* CONFETTI */
+function confetti(){
+ const c=["🎉","✨","💖","🎆"];
+ setInterval(()=>{
+  let x=document.createElement("div");
+  x.className="confetti";
+  x.innerHTML=c[Math.floor(Math.random()*c.length)];
+  x.style.left=Math.random()*100+"vw";
+  document.body.appendChild(x);
+  setTimeout(()=>x.remove(),4000);
+ },150);
+}
+</script>
+
+</body>
+</html>
